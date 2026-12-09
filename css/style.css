@@ -826,3 +826,27 @@ main.page:has(> .hero) { padding-top: 60px; }
   .tache-match { margin-top: 0; }
   .tache-cote { grid-column: auto; }
 }
+
+/* ═══ Socle théorique (cours) ═══ */
+.m-theorie { margin-top: 30px; }
+.m-theorie-tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+.m-theorie-nb { font-size: .82rem; font-weight: 700; color: var(--orange); }
+.m-theorie-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.cours {
+  background: linear-gradient(180deg, var(--navy-pale), var(--white) 60%);
+  border: 1.5px solid var(--border); border-top: 4px solid var(--navy-light);
+  border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow);
+  animation: tacheIn .5s cubic-bezier(.2,.7,.2,1) both;
+}
+.cours-tete { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+.cours-ctx { font-size: .72rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--orange); }
+.cours-sw { display: flex; gap: 3px; }
+.cours-sw i { display: block; width: 16px; height: 4px; border-radius: 2px; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.cours h4 { font-size: 1.02rem; font-weight: 800; color: var(--navy-dark); margin-bottom: 8px; line-height: 1.3; }
+.cours ul { list-style: none; }
+.cours li { position: relative; padding: 3px 0 3px 16px; font-size: .86rem; color: var(--grey-dark); line-height: 1.5; }
+.cours li::before { content: '›'; position: absolute; left: 0; color: var(--orange); font-weight: 800; }
+.cours-pratique { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: .84rem; color: var(--navy-dark); }
+.cours-pratique span { display: block; font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--green); margin-bottom: 2px; }
+.m-etape-taches { margin-top: 34px; margin-bottom: 0; }
+@media (prefers-reduced-motion: reduce) { .cours { animation: none; } }

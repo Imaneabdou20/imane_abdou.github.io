@@ -37,8 +37,15 @@
     annees: $('.m-annees'),
     liste: $('.m-liste'),
     vide: $('.m-vide'),
-    live: $('.m-live')
+    live: $('.m-live'),
+    theorie: $('.m-theorie'),
+    theorieListe: $('.m-theorie-liste'),
+    theorieNb: $('.m-theorie-nb')
   };
+  var THEORIE = data.theorie || [];
+  THEORIE.forEach(function (c) {
+    c._txt = norm([c.t, c.ctx, c.notions.join(' '), c.pratique || ''].join(' '));
+  });
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (ch) {
@@ -209,6 +216,30 @@
     }
   }
 
+  /* ─── Socle théorique (cours) ─── */
+  function renderTheorie() {
+    if (!el.theorie) return;
+    var q = norm(state.q.trim());
+    var mots = q ? q.split(/\s+/) : [];
+    var liste = THEORIE.filter(function (c) {
+      if (state.sel.length && !c.sk.some(function (s) { return state.sel.indexOf(s) !== -1; })) return false;
+      return mots.every(function (m) { return c._txt.indexOf(m) !== -1; });
+    });
+    el.theorie.hidden = liste.length === 0;
+    if (el.theorieNb) el.theorieNb.textContent = liste.length + (liste.length > 1 ? ' notions de cours' : ' notion de cours');
+    el.theorieListe.innerHTML = liste.map(function (c) {
+      var fibres = c.sk.map(function (s) {
+        return '<i style="--c:' + COMP[s].couleur + '" title="' + esc(COMP[s].nom) + '"></i>';
+      }).join('');
+      return '<article class="cours">' +
+        '<div class="cours-tete"><span class="cours-ctx">' + esc(c.ctx) + '</span><span class="cours-sw" aria-hidden="true">' + fibres + '</span></div>' +
+        '<h4>' + esc(c.t) + '</h4>' +
+        '<ul>' + c.notions.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' +
+        (c.pratique ? '<p class="cours-pratique"><span>Mis en pratique</span>' + esc(c.pratique) + '</p>' : '') +
+      '</article>';
+    }).join('');
+  }
+
   /* ─── Mise à jour générale ─── */
   function syncBoutons() {
     root.querySelectorAll('.m-fibre').forEach(function (b) {
@@ -244,6 +275,7 @@
     syncBoutons();
     var res = resultats();
     renderSynthese(res);
+    renderTheorie();
     renderListe(res);
     el.live.textContent = res.length + (res.length > 1 ? ' tâches affichées' : ' tâche affichée');
     if (!(opts && opts.noHash) && history.replaceState) {

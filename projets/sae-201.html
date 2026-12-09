@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css?v=3">
+<link rel="stylesheet" href="../css/style.css?v=4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23003f87'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' fill='%23ffffff' text-anchor='middle'%3EI%3Ctspan fill='%23e05c1a'%3EA%3C/tspan%3E%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -55,7 +55,7 @@
   </div>
 
   <h2 class="section-title">Ma mission</h2>
-  <div class="role-box reveal"><h3>Mon rôle</h3><p>J'ai réalisé ce projet seule, de la conception aux tests :</p><ul><li>Conception de l'architecture et du plan d'adressage par VLAN</li><li>Configuration des commutateurs, du routage inter-VLAN et du pare-feu pfSense</li><li>Installation des serveurs Debian (DHCP, Web, FTP) et des adresses statiques</li><li>Tests de fonctionnement depuis le réseau interne et externe, puis présentation</li></ul></div>
+  <div class="role-box reveal"><h3>Mon rôle</h3><p>J'ai réalisé ce projet seul, de la conception aux tests :</p><ul><li>Conception de l'architecture et du plan d'adressage par VLAN</li><li>Configuration des commutateurs, du routage inter-VLAN et du pare-feu pfSense</li><li>Installation des serveurs Debian (DHCP, Web, FTP) et des adresses statiques</li><li>Tests de fonctionnement depuis le réseau interne et externe, puis présentation</li></ul></div>
 
   <h2 class="section-title">Travaux réalisés</h2>
   <div class="steps reveal"><div class="step"><h4>Analyse du besoin</h4><p>Découpage en VLANs : 10 Direction, 20 Gestion, 30 Commercial, 40 Technique, 50 Zone de transit et 60 DMZ.</p></div><div class="step"><h4>Architecture</h4><p>3 switchs de niveau 2 pour les services, 1 switch de niveau 3 pour le routage inter-VLAN, un pare-feu pfSense et un routeur NAT (C3725) vers Internet.</p></div><div class="step"><h4>Services réseau</h4><p>Serveur DHCP (192.168.10.250) avec une plage par VLAN, serveurs Web (192.168.60.100) et FTP (192.168.60.102) placés en DMZ.</p></div><div class="step"><h4>Tests</h4><p>Attribution DHCP vérifiée, ping inter-VLAN dans les deux sens et accès au site Web depuis un poste interne et depuis le réseau externe.</p></div></div>
@@ -76,7 +76,7 @@
   <h2 class="section-title">Compétences développées</h2>
   <div class="two-col reveal">
     <div class="info-card"><h3>Compétences</h3><ul class="dash"><li>Conception d'une architecture LAN segmentée</li><li>Plan d'adressage IP et VLAN</li><li>Sécurisation périmétrique (pare-feu, DMZ)</li><li>Déploiement de services réseau sous Linux</li><li>Validation par des tests</li></ul></div>
-    <div class="info-card accent"><h3>Ce que ce projet m'a apporté</h3><p class="quote">Mener un réseau complet seule m'a donné une vision globale : chaque choix d'architecture a un impact direct sur la sécurité, la maintenance et l'évolution.</p></div>
+    <div class="info-card accent"><h3>Ce que ce projet m'a apporté</h3><p class="quote">Mener un réseau complet seul m'a donné une vision globale : chaque choix d'architecture a un impact direct sur la sécurité, la maintenance et l'évolution.</p></div>
   </div>
 
   <div class="pdf-cta reveal">

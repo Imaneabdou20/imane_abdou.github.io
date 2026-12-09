@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css?v=3">
+<link rel="stylesheet" href="../css/style.css?v=4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23003f87'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' fill='%23ffffff' text-anchor='middle'%3EI%3Ctspan fill='%23e05c1a'%3EA%3C/tspan%3E%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -55,7 +55,7 @@
   </div>
 
   <h2 class="section-title">Ma mission</h2>
-  <div class="role-box reveal"><h3>Mon rôle</h3><p>Projet réalisé seule, de la conception à la validation :</p><ul><li>Topologie, plan d'adressage et tableau des Route Distinguishers / Route Targets</li><li>Configuration du backbone (OSPF aire 0, MPLS/LDP) et des VRF sur les PE</li><li>Sessions MP-BGP VPNv4 et redistribution mutuelle avec OSPF, EIGRP et RIP côté clients</li><li>Passerelle d'évasion Internet (VRF dédiée, NAT overload) et batterie de tests</li><li>Étude comparative SD-WAN / MPLS pour le client</li></ul></div>
+  <div class="role-box reveal"><h3>Mon rôle</h3><p>Projet réalisé seul, de la conception à la validation :</p><ul><li>Topologie, plan d'adressage et tableau des Route Distinguishers / Route Targets</li><li>Configuration du backbone (OSPF aire 0, MPLS/LDP) et des VRF sur les PE</li><li>Sessions MP-BGP VPNv4 et redistribution mutuelle avec OSPF, EIGRP et RIP côté clients</li><li>Passerelle d'évasion Internet (VRF dédiée, NAT overload) et batterie de tests</li><li>Étude comparative SD-WAN / MPLS pour le client</li></ul></div>
 
   <h2 class="section-title">Travaux réalisés</h2>
   <div class="steps reveal"><div class="step"><h4>Cœur de réseau</h4><p>Loopbacks comme Router-ID stables, liens point-à-point en /30, OSPF aire 0 et activation de MPLS (LDP) sur les interfaces du backbone.</p></div><div class="step"><h4>Isolation des clients</h4><p>Une VRF par enseigne sur PE1 et PE2, avec RD uniques et Route Targets en import/export strict ; interfaces clients associées par <code>ip vrf forwarding</code>.</p></div><div class="step"><h4>Diffusion des routes</h4><p>Session MP-BGP (AS 2) entre loopbacks, address-family VPNv4 et communautés étendues ; redistribution OSPF / EIGRP / RIPv2 ↔ BGP.</p></div><div class="step"><h4>Évasion Internet centralisée</h4><p>Routeur E1 avec VRF_GBH_INTERNET (RT 200:400), interface DHCP en NAT outside, ACL et PAT overload, route par défaut propagée via <code>default-information originate</code>.</p></div><div class="step"><h4>Validation</h4><p>Ping et traceroute intra-enseigne, tests d'isolation, simulation de panne, vérification de l'underlay, du transport et de l'overlay.</p></div></div>
